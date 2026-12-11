@@ -54,3 +54,13 @@ Failing test case: test_total_score_rejects_one_invalid_field(
 Энэ нь `total_score(0, 41, 0, 0, 0)` гэсэн дуудлага. Спецификацид лабын дээд хязгаар 40 учир `ValueError` гарах ёстой. Харин `calc.py:62` дээр `lab > 50` гэж шалгаснаас 41–50 оноог зөвшөөрч байна.
 
 [Засварын өмнөх улаан гаралт](results/hypothesis-bug.txt)
+
+### Сөрөг жишээг тогтоосон нь
+
+`@example(components=(0, 0, 0, 0, 0), distance=1)` нь `lab-above` дээр 41-ийг дахин ажиллуулна. Тэр параметрт л `xfail(strict=True)` тавьсан. Код 41-ийг хориглодог болбол энэ шалгалт XPASS болж багцыг унагаана. Үлдсэн талбарын шалгалтууд хэвийн ажиллана.
+
+Хамралттай ажиллуулахад **21 passed, 1 xfailed** гарсан. Мөр **39/39 (100.0%)**, салаа **30/30 (100.0%)**.
+
+- [Тогтоосон жишээтэй pytest гаралт](results/pytest-hypothesis.txt)
+- [Хамралтын JSON](results/cov-hypothesis.json)
+- [Мөр ба салааны хамралт](results/covpct-hypothesis.txt)

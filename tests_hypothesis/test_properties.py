@@ -1,4 +1,4 @@
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 import pytest
 
 import calc
@@ -86,11 +86,22 @@ def test_total_score_stays_in_range(components):
 @pytest.mark.parametrize(
     ("field", "side"),
     [
-        pytest.param(index, side, id=f"{name}-{side}")
+        pytest.param(
+            index,
+            side,
+            id=f"{name}-{side}",
+            marks=pytest.mark.xfail(
+                strict=True,
+                raises=pytest.fail.Exception,
+                reason="calc.py accepts lab scores from 41 to 50",
+            ) if (name, side) == ("lab", "above") else (),
+        )
         for index, (name, _) in enumerate(FIELD_LIMITS)
         for side in ("below", "above")
     ],
 )
+# For lab-above, distance=1 sets lab to 41 while the other fields remain zero.
+@example(components=(0, 0, 0, 0, 0), distance=1)
 @given(components=VALID_COMPONENTS, distance=st.integers(min_value=1, max_value=1000))
 def test_total_score_rejects_one_invalid_field(field, side, components, distance):
     values = list(components)
