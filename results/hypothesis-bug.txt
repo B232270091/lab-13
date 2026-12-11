@@ -1,0 +1,62 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0
+rootdir: %USERPROFILE%\Desktop\lab2\lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 22 items
+
+tests_hypothesis\test_properties.py ...............F......               [100%]
+
+================================== FAILURES ===================================
+____________ test_total_score_rejects_one_invalid_field[lab-above] ____________
+
+field = 1, side = 'above'
+
+    @pytest.mark.parametrize(
+>       ("field", "side"),
+                   ^^^^^^^^
+        [
+            pytest.param(index, side, id=f"{name}-{side}")
+            for index, (name, _) in enumerate(FIELD_LIMITS)
+            for side in ("below", "above")
+        ],
+    )
+
+tests_hypothesis\test_properties.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+field = 1, side = 'above', components = (0, 0, 0, 0, 0), distance = 1
+
+    @pytest.mark.parametrize(
+        ("field", "side"),
+        [
+            pytest.param(index, side, id=f"{name}-{side}")
+            for index, (name, _) in enumerate(FIELD_LIMITS)
+            for side in ("below", "above")
+        ],
+    )
+    @given(components=VALID_COMPONENTS, distance=st.integers(min_value=1, max_value=1000))
+    def test_total_score_rejects_one_invalid_field(field, side, components, distance):
+        values = list(components)
+        limit = FIELD_LIMITS[field][1]
+        values[field] = -distance if side == "below" else limit + distance
+    
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_rejects_one_invalid_field(
+E           field=1,
+E           side='above',
+E           components=(0, 0, 0, 0, 0),  # or any other generated value
+E           distance=1,
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               %USERPROFILE%\Desktop\lab2\lab13-autogen\calc.py:64
+
+tests_hypothesis\test_properties.py:100: Failed
+================================= Hypothesis ==================================
+`git apply .hypothesis\patches\2026-12-11--3a83c5fe.patch` to add failing test cases to your code.
+=========================== short test summary info ===========================
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_one_invalid_field[lab-above]
+======================== 1 failed, 21 passed in 4.66s =========================

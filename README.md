@@ -34,3 +34,23 @@ pytest-cov==7.1.0
 - [Pytest гаралт](results/pytest-pynguin.txt)
 - [Хамралтын JSON](results/cov-pynguin.json)
 - [Мөр ба салааны хамралт](results/covpct-pynguin.txt)
+
+## B. Hypothesis
+
+Тестийн багцад 12 үүсгэгчтэй шинж, мөн хоосон жагсаалтын нэг шалгалт бий. `letter_grade` ба `scholarship`-д гаралтын олонлог, монотон чанарыг шалгасан. `gpa`-д 0–4 муж болон дүнгүүдийн дарааллыг урвуулахад голч хэвээр байх шинжийг ашигласан. Алдааны гэрээг оноо, голч, кредит болон `total_score`-ийн таван талбарт шалгасан. Сүүлийнхэд нэг талбарыг заагаас 1–1000 нэгжээр доош эсвэл дээш гаргаж, бусад дөрвийг зөв мужаас үүсгэсэн.
+
+Эхний ажиллуулалтаар **21 тест давж, 1 тест унасан**. `lab-above` тохиолдлын хумисан жишээ:
+
+```text
+Failed: DID NOT RAISE <class 'ValueError'>
+Failing test case: test_total_score_rejects_one_invalid_field(
+    field=1,
+    side='above',
+    components=(0, 0, 0, 0, 0),  # or any other generated value
+    distance=1,
+)
+```
+
+Энэ нь `total_score(0, 41, 0, 0, 0)` гэсэн дуудлага. Спецификацид лабын дээд хязгаар 40 учир `ValueError` гарах ёстой. Харин `calc.py:62` дээр `lab > 50` гэж шалгаснаас 41–50 оноог зөвшөөрч байна.
+
+[Засварын өмнөх улаан гаралт](results/hypothesis-bug.txt)
