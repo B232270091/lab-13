@@ -1,0 +1,207 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0
+rootdir: %USERPROFILE%\Desktop\lab2\lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 45 items
+
+tests_ai2\test_calc.py .......FF.F.F.......F.........F..............     [100%]
+
+================================== FAILURES ===================================
+______________________ test_letter_grade[-1-ValueError] _______________________
+
+score = -1, expected = <class 'ValueError'>
+
+    @pytest.mark.parametrize("score, expected", [
+        (95, "A"),
+        (85, "B"),
+        (75, "C"),
+        (65, "D"),
+        (55, "F"),
+        (100, "A"),
+        (0, "F"),
+        (-1, ValueError),
+        (101, ValueError),
+    ])
+    def test_letter_grade(score, expected):
+        if isinstance(expected, ValueError):
+            with pytest.raises(expected):
+                letter_grade(score)
+        else:
+>           assert letter_grade(score) == expected
+                   ^^^^^^^^^^^^^^^^^^^
+
+tests_ai2\test_calc.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+score = -1
+
+    def letter_grade(score):
+        if score < 0 or score > 100:
+>           raise ValueError(f"Оноо 0-100 хооронд байх ёстой: {score}")
+E           ValueError: Оноо 0-100 хооронд байх ёстой: -1
+
+calc.py:24: ValueError
+______________________ test_letter_grade[101-ValueError] ______________________
+
+score = 101, expected = <class 'ValueError'>
+
+    @pytest.mark.parametrize("score, expected", [
+        (95, "A"),
+        (85, "B"),
+        (75, "C"),
+        (65, "D"),
+        (55, "F"),
+        (100, "A"),
+        (0, "F"),
+        (-1, ValueError),
+        (101, ValueError),
+    ])
+    def test_letter_grade(score, expected):
+        if isinstance(expected, ValueError):
+            with pytest.raises(expected):
+                letter_grade(score)
+        else:
+>           assert letter_grade(score) == expected
+                   ^^^^^^^^^^^^^^^^^^^
+
+tests_ai2\test_calc.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+score = 101
+
+    def letter_grade(score):
+        if score < 0 or score > 100:
+>           raise ValueError(f"Оноо 0-100 хооронд байх ёстой: {score}")
+E           ValueError: Оноо 0-100 хооронд байх ёстой: 101
+
+calc.py:24: ValueError
+____________________________ test_gpa[scores1-3.5] ____________________________
+
+scores = [100, 95, 90], expected = 3.5
+
+    @pytest.mark.parametrize("scores, expected", [
+        ([90, 80, 70], 3.0),
+        ([100, 95, 90], 3.5),
+        ([0, 0, 0], 0),
+        ([], ValueError),
+    ])
+    def test_gpa(scores, expected):
+        if isinstance(expected, ValueError):
+            with pytest.raises(expected):
+                gpa(scores)
+        else:
+>           assert gpa(scores) == expected
+E           assert 4.0 == 3.5
+E            +  where 4.0 = gpa([100, 95, 90])
+
+tests_ai2\test_calc.py:35: AssertionError
+________________________ test_gpa[scores3-ValueError] _________________________
+
+scores = [], expected = <class 'ValueError'>
+
+    @pytest.mark.parametrize("scores, expected", [
+        ([90, 80, 70], 3.0),
+        ([100, 95, 90], 3.5),
+        ([0, 0, 0], 0),
+        ([], ValueError),
+    ])
+    def test_gpa(scores, expected):
+        if isinstance(expected, ValueError):
+            with pytest.raises(expected):
+                gpa(scores)
+        else:
+>           assert gpa(scores) == expected
+                   ^^^^^^^^^^^
+
+tests_ai2\test_calc.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+scores = []
+
+    def gpa(scores):
+        if not scores:
+>           raise ValueError("Дүнгүй голч бодох боломжгүй")
+E           ValueError: Дүнгүй голч бодох боломжгүй
+
+calc.py:41: ValueError
+_______________________ test_scholarship[4-0-False-0_0] _______________________
+
+gpa_val = 4, credits = 0, has_violation = False, expected = 0
+
+    @pytest.mark.parametrize("gpa_val, credits, has_violation, expected", [
+        (3.8, 15, False, 100),
+        (3.4, 12, False, 70),
+        (3.0, 10, False, 50),
+        (3.8, 15, True, 0),
+        (3.4, 12, True, 0),
+        (3.0, 10, True, 0),
+        (0, 0, False, 0),
+        (4, 0, False, 0),
+        (0, 0, True, 0),
+        (4, 0, True, 0),
+        (3.8, 15, False, 100),
+        (3.4, 12, False, 70),
+        (3.0, 10, False, 50),
+        (3.8, 15, True, 0),
+        (3.4, 12, True, 0),
+        (3.0, 10, True, 0),
+        (0, 0, False, 0),
+        (4, 0, False, 0),
+        (0, 0, True, 0),
+        (4, 0, True, 0),
+    ])
+    def test_scholarship(gpa_val, credits, has_violation, expected):
+        if isinstance(expected, ValueError):
+            with pytest.raises(expected):
+                scholarship(gpa_val, credits, has_violation)
+        else:
+>           assert scholarship(gpa_val, credits, has_violation) == expected
+E           assert 50 == 0
+E            +  where 50 = scholarship(4, 0, False)
+
+tests_ai2\test_calc.py:65: AssertionError
+_______________________ test_scholarship[4-0-False-0_1] _______________________
+
+gpa_val = 4, credits = 0, has_violation = False, expected = 0
+
+    @pytest.mark.parametrize("gpa_val, credits, has_violation, expected", [
+        (3.8, 15, False, 100),
+        (3.4, 12, False, 70),
+        (3.0, 10, False, 50),
+        (3.8, 15, True, 0),
+        (3.4, 12, True, 0),
+        (3.0, 10, True, 0),
+        (0, 0, False, 0),
+        (4, 0, False, 0),
+        (0, 0, True, 0),
+        (4, 0, True, 0),
+        (3.8, 15, False, 100),
+        (3.4, 12, False, 70),
+        (3.0, 10, False, 50),
+        (3.8, 15, True, 0),
+        (3.4, 12, True, 0),
+        (3.0, 10, True, 0),
+        (0, 0, False, 0),
+        (4, 0, False, 0),
+        (0, 0, True, 0),
+        (4, 0, True, 0),
+    ])
+    def test_scholarship(gpa_val, credits, has_violation, expected):
+        if isinstance(expected, ValueError):
+            with pytest.raises(expected):
+                scholarship(gpa_val, credits, has_violation)
+        else:
+>           assert scholarship(gpa_val, credits, has_violation) == expected
+E           assert 50 == 0
+E            +  where 50 = scholarship(4, 0, False)
+
+tests_ai2\test_calc.py:65: AssertionError
+=========================== short test summary info ===========================
+FAILED tests_ai2/test_calc.py::test_letter_grade[-1-ValueError] - ValueError:...
+FAILED tests_ai2/test_calc.py::test_letter_grade[101-ValueError] - ValueError...
+FAILED tests_ai2/test_calc.py::test_gpa[scores1-3.5] - assert 4.0 == 3.5
+FAILED tests_ai2/test_calc.py::test_gpa[scores3-ValueError] - ValueError: Дүн...
+FAILED tests_ai2/test_calc.py::test_scholarship[4-0-False-0_0] - assert 50 == 0
+FAILED tests_ai2/test_calc.py::test_scholarship[4-0-False-0_1] - assert 50 == 0
+======================== 6 failed, 39 passed in 1.13s =========================

@@ -1,0 +1,38 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0
+rootdir: %USERPROFILE%\Desktop\lab2\lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 27 items
+
+tests_ai2\test_calc.py .........................                         [ 92%]
+tests_ai2\test_missing.py FF                                             [100%]
+
+================================== FAILURES ===================================
+__________________________ test_invalid_scholarship ___________________________
+
+    def test_invalid_scholarship():
+        with pytest.raises(ValueError):
+>           scholarship(4.1, 16, True)
+            ^^^^^^^^^^^
+E           NameError: name 'scholarship' is not defined
+
+tests_ai2\test_missing.py:5: NameError
+____________________ test_parametric_total_score_rejection ____________________
+
+    def test_parametric_total_score_rejection():
+        test_cases = [
+            (0, 0, 0, 0, 0, 0),  # Attendance only
+            (10, 0, 0, 0, 0, 0),  # Lab only
+            (0, 0, 0, 0, 10, 0),  # Quiz1 only
+            (0, 0, 0, 0, 0, 30)   # Exam only
+        ]
+>       for att, lab, quiz1, quiz2, exam in test_cases:
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: too many values to unpack (expected 5)
+
+tests_ai2\test_missing.py:14: ValueError
+=========================== short test summary info ===========================
+FAILED tests_ai2/test_missing.py::test_invalid_scholarship - NameError: name ...
+FAILED tests_ai2/test_missing.py::test_parametric_total_score_rejection - Val...
+======================== 2 failed, 25 passed in 1.04s =========================
