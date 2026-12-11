@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0
+rootdir: %USERPROFILE%\Desktop\lab2\lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collected 97 items
+
+tests_ai1\test_calc.py ...........x                                      [ 12%]
+tests_ai1\test_missing.py .......                                        [ 19%]
+tests_ai2\test_calc.py .........................                         [ 45%]
+tests_ai2\test_missing.py ..x..                                          [ 50%]
+tests_hypothesis\test_properties.py ...............x......               [ 73%]
+tests_pynguin\test_calc.py ..........................                    [100%]
+
+=========================== short test summary info ===========================
+XFAIL tests_ai1/test_calc.py::test_total_score_rejects_lab_above_40 - calc.py accepts lab=41
+XFAIL tests_ai2/test_missing.py::test_parametric_total_score_rejection[lab] - calc.py accepts lab=41
+XFAIL tests_hypothesis/test_properties.py::test_total_score_rejects_one_invalid_field[lab-above] - calc.py accepts lab scores from 41 to 50
+======================== 94 passed, 3 xfailed in 4.50s ========================
